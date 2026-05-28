@@ -178,67 +178,57 @@ git commit -m "chore: scaffold Astro + Tailwind + Vitest"
 
 ---
 
-## Task 2: Configure Tailwind theme (paleta, fontes, base styles)
+## Task 2: Configure Tailwind 4 theme (paleta, fontes, base styles)
+
+> **Adaptado**: Astro 6 instala Tailwind 4 (via `@tailwindcss/vite`). Tailwind 4 não usa `tailwind.config.mjs` — config vai via `@theme` directive direto no CSS.
 
 **Files:**
-- Modify: `tailwind.config.mjs`
-- Create: `src/styles/global.css`
+- Modify: `src/styles/global.css` (já contém `@import "tailwindcss";`)
 - Modify: `src/pages/index.astro` (temporary smoke test)
 
-- [ ] **Step 1: Replace `tailwind.config.mjs` with theme**
-
-```js
-/** @type {import('tailwindcss').Config} */
-export default {
-  content: ["./src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx}"],
-  theme: {
-    extend: {
-      colors: {
-        creme: "#FAF5EF",
-        offwhite: "#F5EBE0",
-        marrom: "#6B4423",
-        terroso: "#D4A373",
-        rose: "#B06880",
-        ink: "#1A1A1A",
-      },
-      fontFamily: {
-        serif: ['"Cormorant Garamond"', "Georgia", "serif"],
-        sans: ['"Inter"', "system-ui", "sans-serif"],
-      },
-      maxWidth: {
-        prose: "65ch",
-      },
-    },
-  },
-  plugins: [],
-};
-```
-
-- [ ] **Step 2: Create `src/styles/global.css`**
+- [ ] **Step 1: Substituir `src/styles/global.css` pelo conteúdo completo**
 
 ```css
+@import "tailwindcss";
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap");
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-creme: #FAF5EF;
+  --color-offwhite: #F5EBE0;
+  --color-marrom: #6B4423;
+  --color-terroso: #D4A373;
+  --color-rose: #B06880;
+  --color-ink: #1A1A1A;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --max-width-prose: 65ch;
+}
 
 @layer base {
   html {
-    @apply bg-creme text-ink;
-    font-family: theme("fontFamily.sans");
+    background-color: var(--color-creme);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
   }
   h1, h2, h3 {
-    font-family: theme("fontFamily.serif");
-    @apply text-marrom;
+    font-family: var(--font-serif);
+    color: var(--color-marrom);
   }
   a {
-    @apply text-marrom underline-offset-2 hover:underline;
+    color: var(--color-marrom);
+    text-underline-offset: 2px;
+  }
+  a:hover {
+    text-decoration: underline;
   }
 }
 ```
 
-- [ ] **Step 3: Replace `src/pages/index.astro` with smoke test page**
+> Tailwind 4 gera automaticamente as utilities `bg-creme`, `text-marrom`, `font-serif`, `max-w-prose`, etc. a partir dos custom properties definidos em `@theme`.
+
+- [ ] **Step 2: Replace `src/pages/index.astro` with smoke test page**
 
 ```astro
 ---
@@ -259,22 +249,22 @@ import "../styles/global.css";
 </html>
 ```
 
-- [ ] **Step 4: Verify in dev server**
+- [ ] **Step 3: Verify in dev server**
 
 ```bash
 npm run dev &
 sleep 5
 curl -s http://localhost:4321/ | grep -q "Dri Lucena" && echo "OK"
-kill %1
+kill %1 2>/dev/null; wait 2>/dev/null
 ```
 
 Expected: `OK`.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 4: Commit**
 
 ```bash
 git add .
-git commit -m "feat: configure tailwind theme (palette, fonts, base styles)"
+git commit -m "feat: configure tailwind 4 theme (palette, fonts, base styles)"
 ```
 
 ---
