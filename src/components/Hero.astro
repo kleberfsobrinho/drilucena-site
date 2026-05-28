@@ -1,0 +1,44 @@
+---
+import site from "../data/site.json";
+import { buildWhatsAppUrl } from "../lib/whatsapp";
+
+const whatsappUrl = buildWhatsAppUrl(site.whatsapp, site.mensagemPadrao);
+---
+<section class="bg-creme">
+  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:grid-cols-2 sm:items-center">
+    <div>
+      <p class="text-sm uppercase tracking-[0.3em] text-terroso">Confeitaria Artesanal</p>
+      <h1 class="mt-4 font-serif text-5xl leading-tight text-marrom sm:text-6xl">
+        Doces que tornam o seu dia inesquecível
+      </h1>
+      <p class="mt-6 max-w-prose text-ink/80">
+        Trufinhas, pães de mel, cupcakes e bolos decorados feitos com carinho —
+        personalizados para o tema da sua festa.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/cardapio"
+          class="rounded-lg bg-marrom px-6 py-3 font-medium text-creme no-underline"
+        >
+          Ver cardápio
+        </a>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener"
+          class="rounded-lg border border-marrom px-6 py-3 font-medium text-marrom no-underline"
+        >
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="aspect-square overflow-hidden rounded-lg bg-offwhite">
+      <img
+        src="/img/dri-hero.jpg"
+        alt="Doces artesanais Dri Lucena"
+        class="h-full w-full object-cover"
+        onerror="this.src='/img/produtos/_placeholder.svg'"
+      />
+    </div>
+  </div>
+</section>

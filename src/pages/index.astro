@@ -1,9 +1,56 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import ProdutoCard from "../components/ProdutoCard.astro";
+import DepoimentoCard from "../components/DepoimentoCard.astro";
+import produtos from "../data/produtos.json";
+import depoimentos from "../data/depoimentos.json";
+import site from "../data/site.json";
+
+const destaques = produtos.categorias
+  .flatMap((c) => c.produtos)
+  .slice(0, 4);
+
+const atalhos = produtos.categorias.slice(0, 8);
+const depsHome = depoimentos.slice(0, 3);
 ---
-<Layout title="Dri Lucena · Confeitaria Artesanal" description="Doces e bolos artesanais sob encomenda — Dri Lucena.">
-  <section class="mx-auto max-w-prose p-8">
-    <h1 class="text-5xl">Bem-vindos</h1>
-    <p class="mt-4">Em construção.</p>
+<Layout
+  title="Dri Lucena · Confeitaria Artesanal"
+  description={`Doces e bolos artesanais sob encomenda em ${site.cidade}. Personalizamos para o tema da sua festa.`}
+>
+  <Hero />
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="font-serif text-3xl text-marrom">O que fazemos</h2>
+    <p class="mt-2 text-ink/80">Atalhos pelas categorias mais pedidas.</p>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {atalhos.map((c) => (
+        <a
+          href={`/cardapio#${c.id}`}
+          class="rounded-lg border border-offwhite bg-white p-4 text-center text-marrom no-underline transition-colors hover:bg-offwhite"
+        >
+          {c.nome}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-offwhite py-12">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="font-serif text-3xl text-marrom">Destaques</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {destaques.map((p) => <ProdutoCard produto={p} />)}
+      </div>
+      <p class="mt-8 text-center">
+        <a href="/cardapio" class="font-medium text-marrom">Ver cardápio completo →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="font-serif text-3xl text-marrom">Quem encomendou diz</h2>
+    <div class="mt-6 grid gap-6 sm:grid-cols-3">
+      {depsHome.map((d) => <DepoimentoCard depoimento={d} />)}
+    </div>
   </section>
 </Layout>
