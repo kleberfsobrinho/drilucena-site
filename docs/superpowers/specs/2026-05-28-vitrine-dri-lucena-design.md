@@ -94,6 +94,21 @@ Toda fonte de dados é versionada em arquivos no repositório. Edição = editar
 }
 ```
 
+**Variantes de tamanho** (ex: Biscoitos P/M/G): produtos com tamanhos diferentes usam o campo opcional `variantes` no lugar de `preco`:
+```json
+{
+  "id": "biscoitos",
+  "nome": "Biscoitos",
+  "variantes": [
+    { "tamanho": "P", "preco": 15.00 },
+    { "tamanho": "M", "preco": 20.00 },
+    { "tamanho": "G", "preco": 25.00 }
+  ],
+  "imagens": ["biscoitos-1.jpg"]
+}
+```
+O `ProdutoCard` exibe a faixa ("a partir de R$ 15") ou as três opções, dependendo do produto.
+
 **`src/data/galeria.json`** — trabalhos por tema:
 ```json
 {
