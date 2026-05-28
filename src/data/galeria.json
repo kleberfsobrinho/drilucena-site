@@ -1,0 +1,8 @@
+{
+  "temas": [
+    { "id": "fundo-do-mar", "nome": "Fundo do Mar", "capa": "fundo-do-mar-capa.jpg", "fotos": ["fundo-do-mar-capa.jpg"] },
+    { "id": "super-herois", "nome": "Super-heróis", "capa": "super-herois-capa.jpg", "fotos": ["super-herois-capa.jpg"] },
+    { "id": "festa-infantil", "nome": "Festa Infantil", "capa": "festa-infantil-capa.jpg", "fotos": ["festa-infantil-capa.jpg"] },
+    { "id": "florestinha", "nome": "Florestinha Encantada", "capa": "florestinha-capa.jpg", "fotos": ["florestinha-capa.jpg"] }
+  ]
+}

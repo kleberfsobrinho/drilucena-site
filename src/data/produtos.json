@@ -1,0 +1,121 @@
+{
+  "categorias": [
+    {
+      "id": "doces-leite-ninho",
+      "nome": "Doces de Leite Ninho",
+      "ordem": 1,
+      "produtos": [
+        { "id": "doce-leite-ninho", "nome": "Doce Leite Ninho", "preco": 5.50, "imagens": ["doce-leite-ninho-1.jpg"] }
+      ]
+    },
+    {
+      "id": "trufinhas",
+      "nome": "Trufinhas",
+      "ordem": 2,
+      "produtos": [
+        { "id": "trufinha-plana", "nome": "Trufinha Plana", "preco": 5.90, "imagens": ["trufinha-plana-1.jpg"] },
+        { "id": "trufinha-2d", "nome": "Trufinha 2D", "preco": 8.90, "imagens": ["trufinha-2d-1.jpg"] },
+        { "id": "trufinha-3d", "nome": "Trufinha 3D", "preco": 12.00, "imagens": ["trufinha-3d-1.jpg"] },
+        { "id": "trufinha-minibolo", "nome": "Trufinha Minibolo", "preco": 7.50, "imagens": ["trufinha-minibolo-1.jpg"] }
+      ]
+    },
+    {
+      "id": "bolos",
+      "nome": "Bolos",
+      "ordem": 3,
+      "produtos": [
+        { "id": "bolo-andar", "nome": "Bolo de Andar", "preco": 30.00, "imagens": ["bolo-andar-1.jpg"], "descricao": "Preço por fatia" }
+      ]
+    },
+    {
+      "id": "paes-de-mel",
+      "nome": "Pães de Mel",
+      "ordem": 4,
+      "produtos": [
+        { "id": "pao-mel-quadrado", "nome": "Pão de Mel Quadrado", "preco": 20.00, "imagens": ["pao-mel-quadrado-1.jpg"] },
+        { "id": "pao-mel-2d", "nome": "Pão de Mel 2D", "preco": 17.90, "imagens": ["pao-mel-2d-1.jpg"] },
+        { "id": "pao-mel-3d", "nome": "Pão de Mel 3D", "preco": 25.00, "imagens": ["pao-mel-3d-1.jpg"] }
+      ]
+    },
+    {
+      "id": "cilindros-cubinhos",
+      "nome": "Cilindros e Cubinhos",
+      "ordem": 5,
+      "produtos": [
+        { "id": "cilindro", "nome": "Cilindro", "preco": 40.00, "imagens": ["cilindro-1.jpg"] },
+        { "id": "cubinho", "nome": "Cubinho", "preco": 16.90, "imagens": ["cubinho-1.jpg"] }
+      ]
+    },
+    {
+      "id": "cupcakes",
+      "nome": "Cupcakes",
+      "ordem": 6,
+      "produtos": [
+        { "id": "cupcake-2d", "nome": "Cupcake 2D", "preco": 15.00, "imagens": ["cupcake-2d-1.jpg"] },
+        { "id": "cupcake-3d", "nome": "Cupcake 3D", "preco": 25.00, "imagens": ["cupcake-3d-1.jpg"] }
+      ]
+    },
+    {
+      "id": "cones",
+      "nome": "Cones",
+      "ordem": 7,
+      "produtos": [
+        { "id": "cone-2d", "nome": "Cone 2D", "preco": 12.00, "imagens": ["cone-2d-1.jpg"] },
+        { "id": "cone-3d", "nome": "Cone 3D", "preco": 15.00, "imagens": ["cone-3d-1.jpg"] }
+      ]
+    },
+    {
+      "id": "cakepops",
+      "nome": "Cakepops",
+      "ordem": 8,
+      "produtos": [
+        { "id": "cakepop-banhado", "nome": "Cakepop Banhado", "preco": 9.90, "imagens": ["cakepop-banhado-1.jpg"] },
+        { "id": "cakepop-2d", "nome": "Cakepop 2D", "preco": 14.00, "imagens": ["cakepop-2d-1.jpg"] },
+        { "id": "cakepop-3d", "nome": "Cakepop 3D", "preco": 18.00, "imagens": ["cakepop-3d-1.jpg"] }
+      ]
+    },
+    {
+      "id": "macas",
+      "nome": "Maçãs",
+      "ordem": 9,
+      "produtos": [
+        { "id": "maca-banhada", "nome": "Maçã Banhada", "preco": 10.00, "imagens": ["maca-banhada-1.jpg"] },
+        { "id": "maca-decorada", "nome": "Maçã Decorada", "preco": 18.00, "imagens": ["maca-decorada-1.jpg"] }
+      ]
+    },
+    {
+      "id": "pirulitos",
+      "nome": "Pirulitos",
+      "ordem": 10,
+      "produtos": [
+        { "id": "pirulito-pequeno", "nome": "Pirulito Pequeno", "preco": 13.00, "imagens": ["pirulito-pequeno-1.jpg"] },
+        { "id": "pirulito-grande", "nome": "Pirulito Grande", "preco": 18.00, "imagens": ["pirulito-grande-1.jpg"] }
+      ]
+    },
+    {
+      "id": "molduras",
+      "nome": "Molduras",
+      "ordem": 11,
+      "produtos": [
+        { "id": "moldura", "nome": "Moldura", "preco": 19.90, "imagens": ["moldura-1.jpg"] }
+      ]
+    },
+    {
+      "id": "biscoitos",
+      "nome": "Biscoitos",
+      "ordem": 12,
+      "produtos": [
+        {
+          "id": "biscoitos",
+          "nome": "Biscoitos Decorados",
+          "variantes": [
+            { "tamanho": "P", "preco": 15.00 },
+            { "tamanho": "M", "preco": 20.00 },
+            { "tamanho": "G", "preco": 25.00 }
+          ],
+          "imagens": ["biscoitos-1.jpg"]
+        }
+      ]
+    }
+  ]
+}
