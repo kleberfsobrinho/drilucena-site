@@ -1,0 +1,31 @@
+---
+import Layout from "../layouts/Layout.astro";
+import DepoimentoCard from "../components/DepoimentoCard.astro";
+import depoimentos from "../data/depoimentos.json";
+import site from "../data/site.json";
+---
+<Layout
+  title="Sobre a Dri · Dri Lucena"
+  description="Conheça a história por trás dos doces da Dri Lucena."
+>
+  <section class="mx-auto max-w-prose px-4 py-10">
+    <h1 class="font-serif text-5xl text-marrom">Sobre a Dri</h1>
+    <p class="mt-6 text-ink/80">
+      [PREENCHER BIOGRAFIA — texto contando a história da Dri, paixão pela confeitaria,
+      anos de experiência, abordagem artesanal e personalizada.]
+    </p>
+    <p class="mt-4 text-ink/80">
+      Atendo em {site.cidade} e região, com encomendas feitas com no mínimo
+      {site.antecedenciaMinimaDias} dias de antecedência.
+    </p>
+  </section>
+
+  <section class="bg-offwhite py-12">
+    <div class="mx-auto max-w-6xl px-4">
+      <h2 class="font-serif text-3xl text-marrom">Quem já encomendou diz</h2>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {depoimentos.map((d) => <DepoimentoCard depoimento={d} />)}
+      </div>
+    </div>
+  </section>
+</Layout>

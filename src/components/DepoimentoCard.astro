@@ -1,0 +1,25 @@
+---
+import type { Depoimento } from "../lib/types";
+
+interface Props {
+  depoimento: Depoimento;
+}
+
+const { depoimento } = Astro.props;
+---
+<article class="rounded-lg bg-white p-6 shadow-sm">
+  <p class="text-ink/80">"{depoimento.texto}"</p>
+  <footer class="mt-4 flex items-center gap-3">
+    {depoimento.foto && (
+      <img
+        src={`/img/depoimentos/${depoimento.foto}`}
+        alt={depoimento.nome}
+        class="h-10 w-10 rounded-full object-cover"
+      />
+    )}
+    <div>
+      <p class="font-semibold text-marrom">{depoimento.nome}</p>
+      <p class="text-xs text-ink/60">{depoimento.evento}</p>
+    </div>
+  </footer>
+</article>
