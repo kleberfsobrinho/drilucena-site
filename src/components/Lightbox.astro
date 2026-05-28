@@ -1,0 +1,87 @@
+<div
+  id="lightbox"
+  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Visualizador de imagens"
+>
+  <button
+    type="button"
+    data-lightbox-close
+    class="absolute right-4 top-4 z-10 rounded-full bg-white/10 px-3 py-1 text-white"
+    aria-label="Fechar"
+  >
+    ✕
+  </button>
+  <button
+    type="button"
+    data-lightbox-prev
+    class="absolute left-4 z-10 rounded-full bg-white/10 px-4 py-2 text-white"
+    aria-label="Imagem anterior"
+  >
+    ‹
+  </button>
+  <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-[90vw]" />
+  <button
+    type="button"
+    data-lightbox-next
+    class="absolute right-4 z-10 rounded-full bg-white/10 px-4 py-2 text-white"
+    aria-label="Próxima imagem"
+  >
+    ›
+  </button>
+</div>
+
+<script>
+  const lb = document.getElementById("lightbox") as HTMLElement | null;
+  const img = document.getElementById("lightbox-img") as HTMLImageElement | null;
+  if (!lb || !img) {
+    // lightbox markup not present; nothing to wire up
+  } else {
+    let fotos: string[] = [];
+    let idx = 0;
+
+    const setImg = () => {
+      img.src = `/img/galeria/${fotos[idx]}`;
+      img.alt = `Imagem ${idx + 1} de ${fotos.length}`;
+    };
+
+    const open = (list: string[], start = 0) => {
+      fotos = list;
+      idx = start;
+      setImg();
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    };
+
+    const close = () => {
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+    };
+
+    const next = () => { idx = (idx + 1) % fotos.length; setImg(); };
+    const prev = () => { idx = (idx - 1 + fotos.length) % fotos.length; setImg(); };
+
+    document.querySelectorAll<HTMLButtonElement>("[data-tema-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const list: string[] = JSON.parse(btn.dataset.fotos ?? "[]");
+        if (list.length > 0) open(list);
+      });
+    });
+
+    lb.querySelector("[data-lightbox-close]")?.addEventListener("click", close);
+    lb.querySelector("[data-lightbox-next]")?.addEventListener("click", next);
+    lb.querySelector("[data-lightbox-prev]")?.addEventListener("click", prev);
+
+    document.addEventListener("keydown", (e) => {
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+    });
+
+    lb.addEventListener("click", (e) => {
+      if (e.target === lb) close();
+    });
+  }
+</script>

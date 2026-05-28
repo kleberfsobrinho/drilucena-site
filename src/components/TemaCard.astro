@@ -1,0 +1,29 @@
+---
+import type { TemaGaleria } from "../lib/types";
+
+interface Props {
+  tema: TemaGaleria;
+}
+
+const { tema } = Astro.props;
+---
+<button
+  type="button"
+  class="group relative block w-full overflow-hidden rounded-lg bg-offwhite text-left transition-transform hover:scale-[1.02]"
+  data-tema-id={tema.id}
+  data-fotos={JSON.stringify(tema.fotos)}
+  aria-label={`Abrir galeria do tema ${tema.nome}`}
+>
+  <div class="aspect-[4/3] overflow-hidden">
+    <img
+      src={`/img/galeria/${tema.capa}`}
+      alt={tema.nome}
+      loading="lazy"
+      class="h-full w-full object-cover"
+      onerror="this.src='/img/produtos/_placeholder.svg'"
+    />
+  </div>
+  <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent p-4">
+    <h3 class="font-serif text-xl text-creme">{tema.nome}</h3>
+  </div>
+</button>

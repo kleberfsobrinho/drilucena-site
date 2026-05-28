@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import TemaCard from "../components/TemaCard.astro";
+import Lightbox from "../components/Lightbox.astro";
+import galeria from "../data/galeria.json";
+---
+<Layout
+  title="Galeria · Dri Lucena"
+  description="Trabalhos realizados agrupados por tema — inspirações para sua festa."
+>
+  <section class="mx-auto max-w-6xl px-4 py-10">
+    <header class="mb-8">
+      <h1 class="font-serif text-5xl text-marrom">Galeria</h1>
+      <p class="mt-3 max-w-prose text-ink/80">
+        Trabalhos realizados, agrupados por tema. Clique em um tema para ver as fotos.
+      </p>
+    </header>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {galeria.temas.map((t) => <TemaCard tema={t} />)}
+    </div>
+  </section>
+  <Lightbox />
+</Layout>
