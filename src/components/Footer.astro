@@ -1,0 +1,30 @@
+---
+import site from "../data/site.json";
+---
+<footer class="mt-16 border-t border-offwhite bg-offwhite">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+    <div>
+      <p class="font-serif text-xl text-marrom">Dri Lucena</p>
+      <p class="mt-2 text-sm">Confeitaria artesanal em {site.cidade}.</p>
+    </div>
+    <div>
+      <p class="text-sm font-semibold">Navegue</p>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li><a href="/cardapio">Cardápio</a></li>
+        <li><a href="/galeria">Galeria</a></li>
+        <li><a href="/sobre">Sobre</a></li>
+        <li><a href="/contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-sm font-semibold">Contato</p>
+      <ul class="mt-2 space-y-1 text-sm">
+        <li><a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener">Instagram</a></li>
+        <li>Encomendas com {site.antecedenciaMinimaDias} dias de antecedência</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-creme py-4 text-center text-xs text-marrom">
+    © {new Date().getFullYear()} Dri Lucena · Todos os direitos reservados
+  </div>
+</footer>

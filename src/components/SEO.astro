@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  canonical?: string;
+}
+
+const { title, description, image = "/img/og-default.jpg", canonical } = Astro.props;
+const siteUrl = Astro.site?.toString() ?? "https://drilucena.com.br";
+const fullCanonical = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
+const fullImage = new URL(image, siteUrl).toString();
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={fullCanonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={fullImage} />
+<meta property="og:url" content={fullCanonical} />
+<meta name="twitter:card" content="summary_large_image" />

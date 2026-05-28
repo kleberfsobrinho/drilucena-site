@@ -1,0 +1,23 @@
+---
+import site from "../data/site.json";
+---
+<header class="border-b border-offwhite bg-creme">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+    <a href="/" class="font-serif text-2xl italic text-marrom no-underline">Dri Lucena</a>
+    <nav class="flex items-center gap-6 text-sm">
+      <a href="/cardapio" class="text-ink no-underline hover:text-marrom">Cardápio</a>
+      <a href="/galeria" class="text-ink no-underline hover:text-marrom">Galeria</a>
+      <a href="/sobre" class="text-ink no-underline hover:text-marrom">Sobre</a>
+      <a href="/contato" class="text-ink no-underline hover:text-marrom">Contato</a>
+      <a
+        href={`https://instagram.com/${site.instagram}`}
+        target="_blank"
+        rel="noopener"
+        class="text-marrom no-underline"
+        aria-label="Instagram"
+      >
+        @{site.instagram}
+      </a>
+    </nav>
+  </div>
+</header>
