@@ -1,0 +1,50 @@
+---
+import type { Produto } from "../lib/types";
+import site from "../data/site.json";
+import { buildWhatsAppUrl, buildMensagemProduto } from "../lib/whatsapp";
+import { displayPreco } from "../lib/precos";
+
+interface Props {
+  produto: Produto;
+}
+
+const { produto } = Astro.props;
+const imgPath = produto.imagens[0]
+  ? `/img/produtos/${produto.imagens[0]}`
+  : "/img/produtos/_placeholder.svg";
+
+const precoTexto = displayPreco(produto);
+const mensagem = buildMensagemProduto(produto.nome, produto.preco);
+const whatsappUrl = buildWhatsAppUrl(site.whatsapp, mensagem);
+---
+<article class="flex flex-col overflow-hidden rounded-lg bg-white shadow-sm transition-shadow hover:shadow-md">
+  <div class="aspect-square overflow-hidden bg-offwhite">
+    <img
+      src={imgPath}
+      alt={produto.nome}
+      loading="lazy"
+      class="h-full w-full object-cover"
+      onerror="this.src='/img/produtos/_placeholder.svg'"
+    />
+  </div>
+  <div class="flex flex-1 flex-col gap-2 p-4">
+    <h3 class="font-serif text-xl text-marrom">{produto.nome}</h3>
+    {produto.descricao && <p class="text-sm text-ink/70">{produto.descricao}</p>}
+    {precoTexto && <p class="text-lg font-semibold text-rose">{precoTexto}</p>}
+    {produto.variantes && (
+      <ul class="text-sm text-ink/80">
+        {produto.variantes.map((v) => (
+          <li>{v.tamanho}: R$ {v.preco.toFixed(2).replace('.', ',')}</li>
+        ))}
+      </ul>
+    )}
+    <a
+      href={whatsappUrl}
+      target="_blank"
+      rel="noopener"
+      class="mt-auto inline-block rounded border border-marrom px-4 py-2 text-center text-sm font-medium text-marrom no-underline transition-colors hover:bg-marrom hover:text-creme"
+    >
+      Quero esse
+    </a>
+  </div>
+</article>

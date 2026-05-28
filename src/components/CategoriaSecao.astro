@@ -1,0 +1,16 @@
+---
+import type { Categoria } from "../lib/types";
+import ProdutoCard from "./ProdutoCard.astro";
+
+interface Props {
+  categoria: Categoria;
+}
+
+const { categoria } = Astro.props;
+---
+<section id={categoria.id} class="scroll-mt-24 py-10">
+  <h2 class="font-serif text-3xl text-marrom">{categoria.nome}</h2>
+  <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {categoria.produtos.map((p) => <ProdutoCard produto={p} />)}
+  </div>
+</section>
